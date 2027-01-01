@@ -11,7 +11,8 @@
 <h2>Question</h2>
 <p>{{ ["How closely does the custom body index track breed speed?", "What do the fastest breeds have in common?", "Can the available muscle data explain differences in sprint speed?"][number-1] }}</p>
 <h2>Background and variables</h2>
-<p>We use each breed's average lifetime FastCAT sprint speed in miles per hour (mph).</p>
+<p>We use breed averages in miles per hour (mph) from a <a href="/datasets#speeds">summary of AKC Fast CAT lifetime rankings</a>.
+  We checked the <a href="/datasets#measurements">extended measurements against Doggo Dimensions</a> where possible.</p>
 {% if number < 3 %}
 <p>Our custom BMI-style index divides midpoint weight (kg) by maximum height times maximum body length. We divide each dimension in cm by 100 first to get metres. The result is in kg/m&sup2;. Standard human BMI divides by height squared.</p>
 {% else %}

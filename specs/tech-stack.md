@@ -23,6 +23,10 @@ All raw inputs are read from `data/` and are treated as immutable source data.
 
 `data/DATA_STUDENTS.csv`
 
+Karim Midoul, Badr Eddine EL Mohajir, Outman El Hichami and Adnan Souri (2024). [*Data of Physical Characteristics and Sports Performance Among Middle School Students*](https://data.mendeley.com/datasets/j3htgdk4pn/4). Mendeley Data, version 4, [DOI 10.17632/j3htgdk4pn.4](https://doi.org/10.17632/j3htgdk4pn.4). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The local file matches the SHA-256 checksum published for both versions 3 and 4. We cite version 4. The project removes IDs, excludes missing or invalid speeds and presents aggregate results.
+
 - Delimiter: semicolon (`;`), not comma.
 - Columns: `ID`, `Age_Y`, `Gender`, `Weight_Kg`, `Height_cm`, `BMI`, `Speed_m/s`, and `Jump _distance_cm`.
 - Rows are individual student observations.
@@ -34,6 +38,8 @@ All raw inputs are read from `data/` and are treated as immutable source data.
 
 `data/akc-data-latest.csv`
 
+Telmo Silva Filho compiled [`akcdata`](https://github.com/tmfilho/akcdata) from the [American Kennel Club breed directory](https://www.akc.org/dog-breeds/). The [downloaded CSV](https://raw.githubusercontent.com/tmfilho/akcdata/master/data/akc-data-latest.csv) supplies breed traits and size ranges. The upstream file can change.
+
 - The first CSV column has a blank header and contains the breed name (currently imported by common CSV readers as `H1`).
 - Relevant numeric profile columns include `min_height`, `max_height` (cm), `min_weight`, and `max_weight` (kg). Other columns describe breed group, temperament, and categorical/ordinal traits.
 - Treat min/max values as ranges, not as exact individual measurements.
@@ -43,6 +49,8 @@ All raw inputs are read from `data/` and are treated as immutable source data.
 
 `data/AKC_FastCAT_Breed_Speeds_Lifetime_2026-12-28.csv`
 
+The source is the [American Kennel Club Fast CAT rankings](https://www.apps.akc.org/apps/fastcat_ranking/) with the **Lifetime** option selected. The AKC ranks each eligible dog using the mean of its three fastest runs over its lifetime. The supplied CSV summarises the rankings by breed as of 28 December 2026. The pipeline reads the supplied breed averages directly. The exact selection of dogs and calculation of those breed averages are undocumented.
+
 - Breed key: `breed`; includes `dog_count`, minimum/maximum/average speed in mph and km/h, `ranking_period`, `extracted_date`, and `data_status`.
 - Use `avg_speed_mph` as the primary dog speed outcome for correlation analyses; report it and the sample size. A maximum-speed comparison must be labeled separately.
 - Retain status and dog count so ranked and unranked breeds are handled transparently.
@@ -51,6 +59,8 @@ All raw inputs are read from `data/` and are treated as immutable source data.
 
 `data/dog_data.csv`
 
+The optional local file matches [PizzaMyHeart's Doggo Dimensions `data.csv`](https://github.com/PizzaMyHeart/doggo-dimensions/blob/main/data.csv) across all 51 breeds. The [repository](https://github.com/PizzaMyHeart/doggo-dimensions) credits [Dimensions.com](https://www.dimensions.com/collection/dogs-dog-breeds) for dog height and length. To run the comparison, save the GitHub CSV as `data/dog_data.csv`.
+
 - Columns: `breed`, `length_min`, `length_max`, `height_min`, `height_max`, `weight_min`, and `weight_max`.
 - Provides breed-level ranges for body length and height in cm and weight in kg (units confirmed by the user), but lacks midpoints.
 - The extended dataset below is the primary source for selected dog body measurements. Do not join both files as separate records; use the legacy file only for a documented comparison or validation.
@@ -58,6 +68,8 @@ All raw inputs are read from `data/` and are treated as immutable source data.
 ### Extended dog breed dataset
 
 `data/akc_dog_breeds_dataset-v2.csv`
+
+The extended file was downloaded through [Google Gemini](https://gemini.google.com/). Its minimum and maximum lengths, heights and weights match [Doggo Dimensions](https://github.com/PizzaMyHeart/doggo-dimensions/blob/main/data.csv) for all 51 shared breeds. Three additional breeds (Greyhound, Saluki and Miniature American Shepherd) have no corresponding row in that source. Their measurements and the muscle estimates across the file remain unverified. Treat the custom index as exploratory.
 
 - Contains 54 breed rows. Measurement columns explicitly specify length and height in cm and weight in kg, each with minimum, midpoint, and maximum values.
 - Apply the user's selection rule for ranged measurements: use the maximum for non-weight measurements and `weight_mid_kg` for weight. Convert the selected height and length from cm to m before multiplying; calculate `weight_mid_kg / ((height_max_cm / 100) * (length_max_cm / 100))` and label it as kg/m^2. Do not rely on the supplied `custom_bmi_min`, `custom_bmi_mid`, or `custom_bmi_max` for this selected combination.

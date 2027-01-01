@@ -7,14 +7,22 @@
 <h1>Where the numbers come from</h1>
 <p class="intro">One student observation and one breed average describe different things. We analyse them separately. They are not matched samples.</p>
 <section class="analysis-section">
-  <h2>Student running results</h2>
+  <h2 id="students">Student running results</h2>
+  <p>Karim Midoul, Badr Eddine EL Mohajir, Outman El Hichami and Adnan Souri published
+    <a href="https://data.mendeley.com/datasets/j3htgdk4pn/4"><cite>Data of Physical Characteristics and Sports Performance Among Middle School Students</cite></a>
+    on Mendeley Data in 2024 (version 4, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
   <p>We read {{ h.source_rows }} observations from <code>DATA_STUDENTS.csv</code> using semicolons to separate the columns. We removed student IDs and excluded {{ h.excluded_missing_or_invalid_speed }} rows with missing or invalid speed.</p>
   <p><code>RefinedHumanDataset.csv</code> contains {{ h.rows_written }} observations. We compare running speed (m/s) with age (years), height and jump distance (cm), weight (kg) and the supplied body mass index (kg/m&sup2;). Gender groups are summarised separately.</p>
   <p>Only summaries appear here. We cannot assume the students represent all young people or that everyone ran under the same conditions.</p>
 </section>
 <section class="analysis-section">
-  <h2>Dog breed sprint results</h2>
-  <p>The AKC FastCAT lifetime file dated 28 December 2026 gives dog counts and speeds. Each of the {{ d.rows_written }} rows in <code>RefinedDogDataset.csv</code> represents one breed. We use average lifetime speed in miles per hour (mph). Each breed counts once even when many more dogs took part.</p>
+  <h2 id="speeds">Dog breed sprint results</h2>
+  <p>Our speed data comes from the <a href="https://www.apps.akc.org/apps/fastcat_ranking/">American Kennel Club (AKC) Fast CAT rankings</a>.
+    In the Lifetime rankings, the AKC averages each dog's three fastest runs.</p>
+  <p>We used a breed summary of those rankings dated 28 December 2026,
+    <code>AKC_FastCAT_Breed_Speeds_Lifetime_2026-12-28.csv</code>. It gives an average speed in miles per hour (mph) for each ranked breed.
+    The file does not explain which dogs went into each average or how it was calculated.</p>
+  <p>Each of the {{ d.rows_written }} rows in <code>RefinedDogDataset.csv</code> represents one breed. Each breed counts once even when many more dogs took part.</p>
   <p class="finding">{{ d.ranked_breeds_with_average_speed }} breeds have a ranked average. We kept the other {{ d.unranked_or_missing_average_speed }} in the file and excluded them from correlations.</p>
   <h3>Matching breed names</h3>
   <p>We ignore accents and capitalisation and treat punctuation and spaces as separators. We require one exact match after cleaning. Duplicate names stop preparation. Different spellings can still leave gaps.</p>
@@ -26,9 +34,28 @@
       <tr><th>Body measurements</th><td>{{ d.body_measurement_source.source_rows }}</td><td>{{ d.body_measurement_matches }}</td><td>{{ d.speed_breeds_without_body_measurements }}</td><td>{{ d.measurement_breeds_without_speed }}</td></tr>
     </tbody>
   </table></div>
-  <p><code>akc-data-latest.csv</code> supplies breed groups, trait scores, height (cm) and weight (kg). We treated {{ d.profile_source.zero_encoded_missing_weight_ranges }} zero-to-zero weight ranges as missing.</p>
-  <p><code>akc_dog_breeds_dataset-v2.csv</code> supplies maximum height and body length (cm) and midpoint weight (kg). These ranges approximate breed size. Its patchy speed column is excluded.</p>
+  <h3 id="profiles">Breed profiles</h3>
+  <p>Telmo Silva Filho compiled the <a href="https://github.com/tmfilho/akcdata">akcdata collection</a> from the
+    <a href="https://www.akc.org/dog-breeds/">AKC breed directory</a>.
+    We used <code>akc-data-latest.csv</code> for breed groups, trait scores, height (cm) and weight (kg). We treated {{ d.profile_source.zero_encoded_missing_weight_ranges }} zero-to-zero weight ranges as missing.</p>
+  <h3 id="measurements">Body measurements</h3>
+  <p>Our starting point was <a href="https://github.com/PizzaMyHeart/doggo-dimensions/blob/main/data.csv">PizzaMyHeart's Doggo Dimensions CSV</a>
+    on GitHub. The <a href="https://github.com/PizzaMyHeart/doggo-dimensions">project</a> credits
+    <a href="https://www.dimensions.com/collection/dogs-dog-breeds">Dimensions.com</a> for breed heights and lengths.</p>
+  <p>We calculated our custom index from maximum height and body length (cm) and midpoint weight (kg) in
+    <code>akc_dog_breeds_dataset-v2.csv</code>, an extended file downloaded through <a href="https://gemini.google.com/">Google Gemini</a>.
+    We excluded its incomplete speed column.</p>
   {% set old = d.legacy_measurement_comparison %}
-  {% if old.source_rows %}<p>We checked the older <code>dog_data.csv</code> against the newer measurements. Of {{ old.matched_breeds }} shared breeds, {{ old.breeds_with_range_differences }} had endpoints differing by more than 0.01 cm or 0.01 kg.</p>{% endif %}
+  {% if old.source_rows %}
+  <p>We checked the extended file against <code>dog_data.csv</code>, our copy of Doggo Dimensions.
+    {% if old.breeds_with_range_differences %}
+    Of {{ old.matched_breeds }} shared breeds, {{ old.breeds_with_range_differences }} had ranges differing by more than 0.01 cm or 0.01 kg.
+    {% else %}
+    The height, length and weight ranges agreed within 0.01 cm or 0.01 kg for all {{ old.matched_breeds }} shared breeds.
+    {% endif %}
+  </p>
+  {% endif %}
+  <p>Doggo Dimensions has no entries for Greyhound, Saluki or Miniature American Shepherd.
+    We could not verify the measurements for those three breeds or the muscle estimates for any breed.</p>
 </section>
 {% endblock %}

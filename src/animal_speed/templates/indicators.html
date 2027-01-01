@@ -32,7 +32,7 @@
   <div class="section-heading">
     <p class="eyebrow">Dataset A</p>
     <h2 id="human-title">Student running speed</h2>
-    <p>Outcome: {{ indicators.human.outcome }}. Candidate measurements include source BMI, weight, height, age and jump distance.</p>
+    <p>{{ indicators.human.outcome }}, BMI, weight, height, age and jump distance come from <a href="/datasets#students">Midoul and colleagues' study on Mendeley Data</a>.</p>
   </div>
   <p class="finding">{{ indicators.human.strongest_summary }}</p>
   <p class="data-note">
@@ -102,11 +102,11 @@
   <div class="section-heading">
     <p class="eyebrow">Dataset B</p>
     <h2 id="dog-title">Dog breed speed</h2>
-    <p>Outcome: {{ indicators.dog.outcome }}. Each row represents a breed, and the number of tested dogs can vary by breed.</p>
+    <p>{{ indicators.dog.outcome }} comes from the <a href="/datasets#speeds">AKC rankings summarised by breed</a>. We match it to <a href="/datasets#profiles">breed profiles</a> and <a href="/datasets#measurements">measurements from Doggo Dimensions and the extended file</a>.</p>
   </div>
   <p class="finding">{{ indicators.dog.strongest_summary }}</p>
   <p class="data-note">
-    The primary outcome is average lifetime FastCAT speed. Breeds without a ranked
+    The number of tested dogs varies by breed. Breeds without a ranked
     average are excluded from correlations and are reported separately
     ({{ indicators.dog.unranked_breed_count }} breeds without a ranked average).
     Of {{ quality.dog.speed_breeds }} breeds, {{ quality.dog.profile_matches }} matched

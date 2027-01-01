@@ -28,9 +28,10 @@ The project shall provide a Python data-preparation process that:
 
 ### FR-2: Explain the datasets
 
-The first website page shall:
+The datasets page shall:
 
 - Describe the human and dog source datasets and their respective purposes.
+- Credit the creators and link to the published datasets where known. Identify unverified sources, distinguish ranking pages from supplied summaries and link to the credits from every page.
 - Explain the difference between individual student observations and breed-level dog summaries.
 - Identify the refined human and dog outputs and summarize how they were created.
 - Explain the important columns, units, row counts, exclusions, and data-quality limitations.
