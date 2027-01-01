@@ -1,4 +1,25 @@
-# animal-speed-data-analysis
+# Animal Speed Data Analysis
+
+Which physical characteristics are most closely linked to running speed? This Python and Flask project explores 1,851 student observations and 295 dog breed records. It analyses the two groups separately and uses interactive Plotly charts to show how each measurement relates to speed.
+
+Among the measurements tested, **jump distance** had the strongest association with student speed. For dogs, **maximum breed height** had the strongest association with average sprint speed. These patterns cannot establish cause and effect.
+
+[Run locally](#run-locally) · [Data sources](#data-sources-and-acknowledgements) · [Code modules](#code-modules)
+
+## Website screenshots
+
+Select a screenshot to view it at full size.
+
+| Overview | Datasets |
+| --- | --- |
+| [![Home page showing sample sizes and links to the three investigations](docs/screenshots/overview.png)](docs/screenshots/overview.png) | [![Datasets page showing the student study citation and how the data was prepared](docs/screenshots/datasets.png)](docs/screenshots/datasets.png) |
+| Explore the six pages and see how many breeds have ranked speeds. | Trace each dataset to its source and see which records were included. |
+| **Speed indicators** | **Investigation 1 · Body size and speed** |
+| [![Bar chart showing jump distance has the strongest correlation with student running speed at 0.71](docs/screenshots/indicators.png)](docs/screenshots/indicators.png) | [![Scatter plot of the custom body index and average speed for 49 breeds](docs/screenshots/body-index.png)](docs/screenshots/body-index.png) |
+| Compare how jump distance, height, age, weight and BMI relate to student speed. | The custom body index showed little association with speed across the 49 breeds with both measurements. |
+| **Investigation 2 · Build and leg length** | **Investigation 3 · Muscle and sprinting** |
+| [![Greyhound results showing the highest breed average of 33.44 mph](docs/screenshots/build-and-legs.png)](docs/screenshots/build-and-legs.png) | [![Muscle investigation explaining why the available estimates cannot measure muscle use](docs/screenshots/muscle.png)](docs/screenshots/muscle.png) |
+| The Greyhound had the highest average speed. Direct leg measurements are missing, so the leg-length question remains open. | The available estimates cannot tell us how much muscle a dog uses while sprinting. |
 
 ## Data sources and acknowledgements
 
