@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% set topic = pages[number + 2][1] %}
+{% block title %}Hypothesis {{ number }} | {{ topic }}{% endblock %}
+{% block content %}
+{% set n = index.sample_size %}
+{% set rho = index.rho %}
+{% set total = quality.dog.speed_breeds %}
+<p class="eyebrow">Hypothesis {{ number }} of 3 / {{ topic }}</p>
+<h1>{{ ["Body size and speed", "Build and leg length", "Muscle and sprinting"][number-1] }}</h1>
+<section class="analysis-section study">
+<h2>Question</h2>
+<p>{{ ["How closely does the custom body index track breed speed?", "What do the fastest breeds have in common?", "Can the available muscle data explain differences in sprint speed?"][number-1] }}</p>
+<h2>Background and variables</h2>
+<p>We use each breed's average lifetime FastCAT sprint speed in miles per hour (mph).</p>
+{% if number < 3 %}
+<p>Our custom BMI-style index divides midpoint weight (kg) by maximum height times maximum body length. We divide each dimension in cm by 100 first to get metres. The result is in kg/m&sup2;. Standard human BMI divides by height squared.</p>
+{% else %}
+<p>The body measurements file includes an estimated skeletal muscle percentage for breeds. Its source and estimation method are unverified. A percentage cannot tell us how much muscle a dog uses when running.</p>
+{% endif %}
+<h2>Hypothesis</h2>
+<p>{{ ["Dog speed correlates with the custom body index.", "The fastest breeds are the skinniest and have the longest legs.", "Dogs with less wasted muscle on average are the fastest."][number-1] }}</p>
+<h2>Method</h2>
+{% if number == 1 %}
+<p>Rank breeds by index and again by speed. Ties share their average rank. Spearman's correlation (rho) compares the lists. A value near +1 means similar order, near -1 means opposite order and near zero means little consistent ordering. We require 20 complete pairs and variation in both measurements.</p>
+<h2>Results</h2>
+<p>{{ n }} breeds had both an index and a ranked average speed. We excluded {{ total - n }} without both values.</p>
+{% if rho is not none %}
+<p class="finding">Spearman rho = {{ "%+.3f"|format(rho) }} (n={{ n }} breeds).</p>
+<figure class="chart-card"><figcaption>{{ caption }}</figcaption>{{ chart|safe }}</figure>
+{% else %}<p>{{ index.status }}</p>{% endif %}
+<h2>Interpretation</h2>
+<p>{% if rho is none %}There is no usable coefficient to interpret.{% elif rho|abs < 0.1 %}The rankings barely line up. Breeds with a higher index do not consistently run faster or slower.{% else %}Higher indices tend to go with {{ "faster" if rho > 0 else "slower" }} speeds in this sample.{% endif %}</p>
+<h2>Conclusion and limitations</h2>
+<p>{% if rho is none %}We cannot assess the hypothesis yet.{% elif rho|abs < 0.1 %}There is little evidence of a consistent trend here. A curved pattern could still exist.{% else %}The sample shows a {{ "positive" if rho > 0 else "negative" }} association. This cannot establish cause.{% endif %} The selected range endpoints may describe different dogs. Missing breeds could change the result, and we cannot apply a breed average to an individual dog.</p>
+{% elif number == 2 %}
+<p>Take the highest average speed among {{ quality.dog.ranked_breeds_with_average_speed }} ranked breeds, keeping all ties. We exclude {{ quality.dog.unranked_or_missing_average_speed }} without a ranked average. Compare the leaders with the lowest available index as a rough guide to build.</p>
+<h2>Results</h2>
+{% for dog in leaders %}
+<p class="finding">{{ dog.breed }} averaged {{ "%.2f"|format(dog.avg_speed_mph) }} mph. {% if dog.custom_bmi_kg_m2 is none %}Its body index is missing.{% else %}Its index was {{ "%.2f"|format(dog.custom_bmi_kg_m2) }} kg/m&sup2;.{% endif %}</p>
+{% else %}<p>No breed has a ranked average speed.</p>{% endfor %}
+{% if lowest is not none %}<p>The lowest index among the {{ n }} ranked breeds with measurements was {{ "%.2f"|format(lowest) }} kg/m&sup2;.</p>{% endif %}
+<h2>Interpretation</h2>
+<p>A low index can reflect a long body or greater height. It is an unverified proxy for thinness. Neither height nor body length measures leg length.</p>
+<h2>Conclusion and limitations</h2>
+<p>The full hypothesis is not testable with the current data. We need a validated measure of thinness and direct leg lengths in cm measured between the same anatomical points for each dog, alongside sprint results.</p>
+{% else %}
+<p>First define what counts as wasted muscle and how to measure it consistently. Only then could we compare a verified breed average with ranked speed.</p>
+<h2>Results</h2>
+<p class="finding">None of the {{ total }} breed records has a verified measure of wasted muscle. We calculated no correlation.</p>
+<h2>Interpretation</h2>
+<p>Missing evidence leaves the prediction open. FastCAT measures sprint speed. It cannot tell us about stamina or endurance.</p>
+<h2>Conclusion and limitations</h2>
+<p>This hypothesis is not testable with the current data. We need a reproducible definition, a validated measurement method and measurements linked to the dogs that ran. Testing endurance would also require a separate endurance trial.</p>
+{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}What goes with speed? | Animal Speed Analysis{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Field study &nbsp; / &nbsp; Running speed</p>
+    <h1>What goes with speed?</h1>
+    <p>Explore student running results and dog sprint records. Then test three ideas about why some breeds run faster.</p>
+    <a class="next" href="/datasets">Start with the data &rarr;</a>
+  </div>
+  <div class="scoreboard">
+    {% for count,label in [(quality.human.rows_written,'student observations'), (quality.dog.speed_breeds,'breed records'), (quality.dog.ranked_breeds_with_average_speed,'breeds with ranked speeds')] %}
+      <div><strong>{{ "{:,}".format(count) }}</strong> {{ label }}</div>
+    {% endfor %}
+  </div>
+</section>
+<h2>Explore the evidence</h2>
+<div class="tiles two">
+  <a href="/datasets"><span class="eyebrow">01 &nbsp; / &nbsp; Datasets</span><h3>Where did the numbers come from?</h3>Follow the source files through cleaning, matching and exclusions.</a>
+  <a href="/indicators"><span class="eyebrow">02 &nbsp; / &nbsp; Speed indicators</span><h3>Which characteristics stand out?</h3>Compare the strength and direction of links with speed in each dataset.</a>
+</div>
+<h2>Investigate the dog breeds</h2>
+<div class="tiles">
+  {% for question in ["Does a breed's body index relate to speed?", "Are the fastest breeds the slimmest with the longest legs?", "Does less wasted muscle mean faster sprints?"] %}
+  <a href="/hypotheses/{{ loop.index }}"><span class="eyebrow">Hypothesis 0{{ loop.index }}</span><h3>{{ question }}</h3>{{ ["Explore the scatter plot", "Check the fastest breeds", "Identify missing evidence"][loop.index0] }}</a>
+  {% endfor %}
+</div>
+{% endblock %}

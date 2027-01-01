@@ -43,6 +43,8 @@ The indicators page shall:
 - Answer the guiding question: **“Which characteristics are strongest indicators of speed?”**
 - Show visualizations and suitable statistical summaries for characteristics available in the data.
 - Keep human and dog analyses separate and label the population, variables, units, and sample size for each result.
+- Rank numeric candidates by absolute Spearman rank correlation using at least 20 complete pairs; report the signed coefficient and paired-row count. Present categorical group comparisons separately, not as correlations.
+- Do not show individual student records in charts or tables; present only aggregate statistics.
 - Explain how “strongest” is assessed and avoid implying that an association proves cause and effect.
 - Make missing data, range-based measurements, and other important limitations visible.
 

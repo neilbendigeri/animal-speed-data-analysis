@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Which characteristics relate to speed? | Animal Speed Analysis{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">Speed indicators</p>
+  <h1>Which characteristics are most closely associated with speed?</h1>
+  <p>
+    This page compares available measurements with speed in two separate datasets:
+    individual student observations and breed-level dog summaries. The datasets are
+    not matched to each other.
+  </p>
+</section>
+
+<section class="method-note" aria-labelledby="method-title">
+  <h2 id="method-title">How to read these results</h2>
+  <p>{{ indicators.method }}</p>
+  <p>
+    Spearman's rank correlation (rho) describes whether two measurements tend to
+    move together. A positive value means higher measurements tend to go with
+    faster speeds. A negative value means they tend to go with slower speeds.
+    Values nearer -1 or +1 show a closer ranked
+    relationship; a value near 0 shows little ranked relationship. It does not show
+    cause and effect. Each result uses only rows with both measurements present.
+    Missing measurements can change which students or breeds appear in each comparison.
+    Group tables include at least 10 students per gender or 5 breeds per breed group.
+  </p>
+</section>
+
+<section class="analysis-section" aria-labelledby="human-title">
+  <div class="section-heading">
+    <p class="eyebrow">Dataset A</p>
+    <h2 id="human-title">Student running speed</h2>
+    <p>Outcome: {{ indicators.human.outcome }}. Candidate measurements include source BMI, weight, height, age and jump distance.</p>
+  </div>
+  <p class="finding">{{ indicators.human.strongest_summary }}</p>
+  <p class="data-note">
+    {{ quality.human.rows_written }} of {{ quality.human.source_rows }} student records
+    had a usable speed. We kept the original body mass index (BMI) values.
+  </p>
+  <figure class="chart-card">
+    <figcaption class="chart-caption">
+      Absolute strength is ranked by |rho|; the bars show the direction and value of rho.
+      The sample size is shown in the results table.
+    </figcaption>
+    {{ human_chart|safe }}
+  </figure>
+  <figure class="chart-card">
+    <figcaption class="chart-caption">{{ human_binned_description }}</figcaption>
+    {{ human_binned_chart|safe }}
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <caption>Rank correlations with student running speed</caption>
+      <thead>
+        <tr><th scope="col">Characteristic</th><th scope="col">Spearman rho</th><th scope="col">Paired rows (n)</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+      {% for row in indicators.human.correlations %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td>{% if row.rho is not none %}{{ "%.2f"|format(row.rho) }}{% else %}Not calculated{% endif %}</td>
+          <td>{{ row.sample_size }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No candidate measurements are available.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% for category in indicators.human.categories %}
+    {% if category.groups %}
+    <div class="table-wrap category-table">
+      <table>
+        <caption>{{ category.label }} (group summaries, not individual results)</caption>
+        <thead>
+          <tr><th scope="col">Group</th><th scope="col">Students (n)</th><th scope="col">Mean speed (m/s)</th><th scope="col">Median speed (m/s)</th></tr>
+        </thead>
+        <tbody>
+        {% for group in category.groups %}
+          <tr>
+            <th scope="row">{{ group.category }}</th>
+            <td>{{ group.sample_size }}</td>
+            <td>{{ "%.2f"|format(group.mean) }}</td>
+            <td>{{ "%.2f"|format(group.median) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  {% endfor %}
+  <p class="privacy-note">
+    Student IDs and individual records are not shown on this page. Human results are
+    displayed only as summary statistics.
+  </p>
+</section>
+
+<section class="analysis-section" aria-labelledby="dog-title">
+  <div class="section-heading">
+    <p class="eyebrow">Dataset B</p>
+    <h2 id="dog-title">Dog breed speed</h2>
+    <p>Outcome: {{ indicators.dog.outcome }}. Each row represents a breed, and the number of tested dogs can vary by breed.</p>
+  </div>
+  <p class="finding">{{ indicators.dog.strongest_summary }}</p>
+  <p class="data-note">
+    The primary outcome is average lifetime FastCAT speed. Breeds without a ranked
+    average are excluded from correlations and are reported separately
+    ({{ indicators.dog.unranked_breed_count }} breeds without a ranked average).
+    Of {{ quality.dog.speed_breeds }} breeds, {{ quality.dog.profile_matches }} matched
+    an AKC profile and {{ quality.dog.body_measurement_matches }} matched the body measurements.
+    For the custom index, we divide midpoint weight (kg) by the product of maximum
+    height and maximum body length, both converted from cm to metres.
+    This gives an approximate breed value in kg/m². Standard human BMI uses height squared.
+  </p>
+  <figure class="chart-card">
+    <figcaption class="chart-caption">
+      Numeric breed-level characteristics ranked by absolute Spearman correlation
+      with average speed. This chart shows breed-level summaries, not individual dogs.
+    </figcaption>
+    {{ dog_chart|safe }}
+  </figure>
+  <figure class="chart-card">
+    <figcaption class="chart-caption">{{ dog_scatter_description }}</figcaption>
+    {{ dog_scatter_chart|safe }}
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <caption>Rank correlations with average lifetime dog speed</caption>
+      <thead>
+        <tr><th scope="col">Characteristic</th><th scope="col">Spearman rho</th><th scope="col">Breeds with both values (n)</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+      {% for row in indicators.dog.correlations %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td>{% if row.rho is not none %}{{ "%.2f"|format(row.rho) }}{% else %}Not calculated{% endif %}</td>
+          <td>{{ row.sample_size }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No candidate measurements are available.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% for category in indicators.dog.categories %}
+    {% if category.groups %}
+    <div class="table-wrap category-table">
+      <table>
+        <caption>{{ category.label }} (breed-group summaries)</caption>
+        <thead>
+          <tr><th scope="col">Breed group</th><th scope="col">Breeds (n)</th><th scope="col">Mean speed (mph)</th><th scope="col">Median speed (mph)</th></tr>
+        </thead>
+        <tbody>
+        {% for group in category.groups %}
+          <tr>
+            <th scope="row">{{ group.category }}</th>
+            <td>{{ group.sample_size }}</td>
+            <td>{{ "%.2f"|format(group.mean) }}</td>
+            <td>{{ "%.2f"|format(group.median) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  {% endfor %}
+  <p class="data-note">
+    The provided skeletal-muscle value is an estimate whose method has not yet been
+    verified, so it is not ranked here. FastCAT is a sprint measure and cannot test
+    endurance or stamina.
+  </p>
+</section>
+{% endblock %}

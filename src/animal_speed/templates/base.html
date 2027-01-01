@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore measured associations between human and dog characteristics and speed.">
+  <title>{% block title %}Animal Speed Analysis{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-name" href="/">Animal Speed Analysis</a>
+      <nav aria-label="Main navigation">
+        {% for path, label in pages %}
+        <a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-content">
+    {% if request.endpoint == 'indicators_page' or number == 1 %}
+    <script src="{{ url_for('plotly_script') }}"></script>
+    {% endif %}
+    {% block content %}{% endblock %}
+    {% for path, label in pages if request.path == path and path != '/' %}
+      {% set next_page = pages[(pages.index((path, label)) + 1) % (pages|length)] %}
+      <a class="next" href="{{ next_page[0] }}">Continue to {{ next_page[1] }} &rarr;</a>
+    {% endfor %}
+  </main>
+  <footer class="site-footer">
+    <p>Associations describe patterns in these datasets; they do not prove that one characteristic causes speed.</p>
+  </footer>
+</body>
+</html>

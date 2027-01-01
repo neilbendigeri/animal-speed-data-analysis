@@ -13,6 +13,8 @@
 
 Use the repository's existing dependency and application conventions if implementation reveals they differ. Add dependencies only when implementation begins and the project needs them.
 
+The initial implementation lives under `src/`. From the repository root, run `python src\prepare_data.py` to create the refined CSVs and aggregate preparation summary under `data\refined\`, `python src\app.py` to start the indicators website on `http://127.0.0.1:5000`, or `$env:PYTHONPATH = "src"; python -m pytest src\tests` to run the focused tests. Install the stack dependencies in the Python environment before running these commands.
+
 ## Data inputs
 
 All raw inputs are read from `data/` and are treated as immutable source data.
@@ -35,6 +37,7 @@ All raw inputs are read from `data/` and are treated as immutable source data.
 - The first CSV column has a blank header and contains the breed name (currently imported by common CSV readers as `H1`).
 - Relevant numeric profile columns include `min_height`, `max_height` (cm), `min_weight`, and `max_weight` (kg). Other columns describe breed group, temperament, and categorical/ordinal traits.
 - Treat min/max values as ranges, not as exact individual measurements.
+- In this source, a weight range of `0` to `0` is an invalid placeholder rather than a real measurement; convert it to missing and report the count in the preparation summary.
 
 ### Dog speed source
 
@@ -98,8 +101,19 @@ The filenames begin with the required `Refined` prefix. Store generated files in
 - Each hypothesis page presents the scientific-method sequence: question, background/variables, hypothesis, method, results, interpretation, and conclusion/limitations. Clearly mark a step as blocked or not testable when required data are missing.
 - Report correlation coefficients and sample sizes where suitable; use plots that expose the underlying distribution and avoid implying causality.
 - Provide chart text summaries and meaningful axis labels/units.
+- Rank numeric candidate indicators by absolute Spearman rank correlation with at least 20 complete paired observations; report the signed coefficient and sample size. Summarize categorical groups separately. Do not expose individual human records through plots or tables.
 - Do not combine student-level observations with breed-level observations as if they were paired measurements.
 
 ## Validation expectations
 
 Automated tests should cover the semicolon parser, the unnamed dog-breed header, numeric conversion, breed join behavior, duplicate/unmatched handling, output columns/privacy, and representative page responses. The pipeline should fail clearly when required source files or columns are missing or invalid.
+
+### Validation and matching details
+
+Use the lifetime speed list as the base. Match exact keys after removing accents, ignoring case and treating punctuation and whitespace as separators. Reject duplicate keys and empty input tables. Keep missing statuses in the export and count them as excluded. Only a trimmed, case-insensitive ranked status with an average speed qualifies. Require non-negative whole dog counts, positive counts for ranked breeds and positive, ordered mph speeds where supplied. Check each available measurement endpoint even if its partner is absent.
+
+Export only the named student characteristics and speed. Reject a source with no usable student speeds. Show gender groups with at least 10 students and breed groups with at least 5 breeds. Omit student chart bins below 20 observations.
+
+## Website organisation and investigations
+
+The overview at `/` links to the five study pages. Shared navigation follows the roadmap order. Serve Plotly locally. For Hypothesis 1 use the indicators calculation and describe the observed association without a significance claim. For Hypothesis 2 show all joint leaders by average lifetime speed among ranked breeds, including those with missing measurements. Compare their indices with the lowest available index as an exploratory check only. Hypothesis 3 remains qualitative until the measure is defined and verified.

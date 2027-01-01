@@ -7,7 +7,7 @@ This roadmap sequences delivery around the data currently available. Items that 
 - The dog BMI-style formula is agreed as `weight / (height * body length)`. Use midpoint weight and maximum height and body length; convert the dimensions from cm to metres before multiplying so the resulting custom index is in kg/m^2.
 - Use `avg_speed_mph` as the primary dog speed outcome, as agreed; label any maximum-speed comparison separately.
 - Assess the provenance and consistency of the provided body-size data; obtain leg-length data and verify the source/method of the estimated muscle measure if those hypotheses are to be fully tested.
-- Decide how to treat unranked breeds and disclose exclusions.
+- Exclude breeds that are not marked ranked or do not have `avg_speed_mph` from dog correlation calculations, and report their count.
 - Record decisions in the relevant specifications before implementing affected calculations.
 
 **Exit checks:** variable definitions and units are unambiguous; breed-range handling is specified; unsupported claims are marked as out of scope or blocked.
@@ -37,7 +37,8 @@ This roadmap sequences delivery around the data currently available. Items that 
 - Create `/indicators` to visualize supported associations between speed and available characteristics.
 - Start with variables actually present: human BMI, weight, height, age, gender, and jump distance; dog breed speed, weight/height ranges, and available profile traits.
 - Keep human and dog analyses separate, label sample sizes, and avoid causal language.
-- Choose appropriate summaries and plots after inspecting distributions and missingness.
+- Rank numeric candidate indicators by absolute Spearman rank correlation, using at least 20 complete pairs; report coefficient and pair count. Present categorical group summaries separately.
+- Do not plot individual student records; show aggregate correlations and category summaries only.
 
 **Exit checks:** every displayed relationship has a stated variable definition, unit, sample size, and interpretation caveat.
 
